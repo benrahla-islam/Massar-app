@@ -10,6 +10,7 @@ import 'screens/onboarding/step5_preferences_screen.dart';
 import 'screens/onboarding/processing_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/home/chat_screen.dart';
+import 'screens/home/guide_screen.dart';
 import 'screens/home/profile_screen.dart';
 import 'screens/home/map_screen.dart';
 import 'screens/home/career_path_screen.dart';
@@ -109,6 +110,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/study-plan',
       pageBuilder: (context, state) => _buildPage(context, state, const StudyPlanScreen()),
+    ),
+    GoRoute(
+      path: '/resources',
+      pageBuilder: (context, state) => _buildPage(context, state, const GuideScreen(standalone: true)),
     ),
   ],
 );

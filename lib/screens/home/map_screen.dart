@@ -7,8 +7,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
-import '../../models/company_model.dart';
 import '../../services/map_api_service.dart';
+import '../../models/company_model.dart';
 import '../../data/wilayas.dart';
 
 class MapScreen extends ConsumerStatefulWidget {
@@ -335,9 +335,14 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
   
-  String _resolveWilaya(int code) {
-    final wilaya = kWilayas.where((w) => w.code == code).firstOrNull;
-    return wilaya?.nameFr ?? 'Wilaya $code';
+  String _resolveWilaya(int? code) {
+    if (code == null) return '';
+    try {
+      final w = kWilayas.firstWhere((w) => w.code == code);
+      return w.nameFr; // Or nameAr depending on locale/preference
+    } catch (e) {
+      return 'Wilaya $code';
+    }
   }
 }
 

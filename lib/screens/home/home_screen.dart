@@ -335,6 +335,7 @@ class _QuickActions extends StatelessWidget {
     final chips = [
       (label: l.homeAskAi,           icon: Icons.auto_awesome_rounded, onTap: () => context.push('/chat')),
       (label: l.homeViewPlan,        icon: Icons.route_rounded,        onTap: () => context.push('/study-plan')),
+      (label: "Resources",           icon: Icons.library_books_rounded, onTap: () => context.push('/resources')),
     ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
